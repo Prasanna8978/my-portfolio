@@ -1,0 +1,9 @@
+name,age,city,salary,department
+Prasanna Kumar,25,Chennai,50000,Engineering
+Rahul Sharma,,Mumbai,65000,Data Science
+,26,Bangalore,70000,Data Engineering
+Amit Patel,30,,80000,
+Sneha Reddy,27,Hyderabad,,Engineering
+Kiran Kumar,999,Chennai,75000,Data Science
+Divya Nair,24,Kochi,55000,Analytics
+,,,,

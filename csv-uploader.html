@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CSV Uploader</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background: #1a1a2e;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 { font-size: 2rem; }
+    header p  { color: #aaa; margin-top: 8px; }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .upload-box {
+      background: white;
+      border: 3px dashed #e94560;
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .upload-box h2 {
+      color: #1a1a2e;
+      margin-bottom: 10px;
+    }
+
+    .upload-box p {
+      color: #888;
+      margin-bottom: 20px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .upload-btn {
+      padding: 12px 30px;
+      background: #e94560;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .upload-btn:hover {
+      background: #1a1a2e;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .stat-card h3 {
+      font-size: 2rem;
+      color: #e94560;
+    }
+
+    .stat-card p {
+      color: #888;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 12px;
+      overflow: auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #1a1a2e;
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    td {
+      padding: 10px 16px;
+      border-bottom: 1px solid #eee;
+      font-size: 0.9rem;
+    }
+
+    tr:hover td {
+      background: #fff5f7;
+    }
+
+    .hidden { display: none; }
+
+    #filename {
+      color: #e94560;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📊 CSV Data Uploader</h1>
+    <p>Upload any CSV file and see it as a beautiful table</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Upload Box -->
+    <div class="upload-box">
+      <h2>📁 Upload Your CSV File</h2>
+      <p>Click the button below to choose a CSV file</p>
+      <button class="upload-btn" onclick="document.getElementById('csvFile').click()">
+        Choose CSV File
+      </button>
+      <input type="file" id="csvFile" accept=".csv" onchange="handleFile(event)" />
+      <p id="filename"></p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats hidden" id="stats">
+      <div class="stat-card">
+        <h3 id="rowCount">0</h3>
+        <p>Total Rows</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="colCount">0</h3>
+        <p>Total Columns</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="fileSize">0</h3>
+        <p>File Size</p>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container hidden" id="tableContainer">
+      <table id="dataTable"></table>
+    </div>
+
+  </div>
+
+  <script>
+    function handleFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      // Show filename
+      document.getElementById('filename').textContent
+        = '✅ ' + file.name + ' loaded!';
+
+      // Show file size
+      const size = (file.size / 1024).toFixed(1) + ' KB';
+      document.getElementById('fileSize').textContent = size;
+
+      // Read the file
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = e.target.result;
+        parseCSV(text);
+      };
+      reader.readAsText(file);
+    }
+
+    function parseCSV(text) {
+      // Split into rows
+      const rows = text.trim().split('\n');
+
+      // Get headers (first row)
+      const headers = rows[0].split(',');
+
+      // Get data rows
+      const dataRows = rows.slice(1);
+
+      // Show stats
+      document.getElementById('rowCount').textContent = dataRows.length;
+      document.getElementById('colCount').textContent = headers.length;
+      document.getElementById('stats').classList.remove('hidden');
+
+      // Build table
+      let tableHTML = '<thead><tr>';
+
+      // Add headers
+      headers.forEach(header => {
+        tableHTML += `<th>${header.trim()}</th>`;
+      });
+      tableHTML += '</tr></thead><tbody>';
+
+      // Add data rows
+      dataRows.forEach(row => {
+        const cols = row.split(',');
+        tableHTML += '<tr>';
+        cols.forEach(col => {
+          tableHTML += `<td>${col.trim()}</td>`;
+        });
+        tableHTML += '</tr>';
+      });
+
+      tableHTML += '</tbody>';
+
+      // Show table
+      document.getElementById('dataTable').innerHTML = tableHTML;
+      document.getElementById('tableContainer').classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>

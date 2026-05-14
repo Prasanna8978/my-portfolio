@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY PORTFOLIO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-logo">💼 Prasanna Kumar</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="messages.html">📬 Messages</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header Section -->
+  <header>
+    <h1>Hi, I'm Prasanna Kumar 👋</h1>
+    <p>Aspiring Developer | Learning Every Day</p>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am a beginner developer learning HTML, CSS and JavaScript.
+       This is my first ever portfolio website!</p>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <span class="skill-icon">🐍</span>
+        <h3>Python</h3>
+        <p>Data processing and automation</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🗄️</span>
+        <h3>SQL</h3>
+        <p>Database querying and management</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">📊</span>
+        <h3>Data Analysis</h3>
+        <p>Finding insights from raw data</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <h3>HTML/CSS/JS</h3>
+        <p>Building web interfaces</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">🖥️</span>
+        <h3>Node.js</h3>
+        <p>Backend server development</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">💾</span>
+        <h3>SQLite</h3>
+        <p>Lightweight database storage</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <!-- Projects Section -->
+<section id="projects">
+  <h2>My Projects</h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <span class="skill-icon">🌐</span>
+      <h3>My Portfolio</h3>
+      <p>Full stack website built with HTML, CSS, JavaScript and Node.js backend with SQLite database</p>
+      <a href="index.html">View Project</a>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-icon">📊</span>
+      <h3>CSV Data Uploader</h3>
+      <p>Upload any CSV file and instantly view it as a beautiful structured table</p>
+      <a href="csv-uploader.html">View Project</a>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-icon">📬</span>
+      <h3>Messages Dashboard</h3>
+      <p>View all contact messages saved in SQLite database with real time updates</p>
+      <a href="messages.html">View Project</a>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-icon">🔄</span>
+      <h3>ETL Pipeline</h3>
+      <p>Extract messy CSV data, transform and clean it using Python and Pandas, load to clean CSV</p>
+      <a href="etl.html">View Project</a>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-icon">🐍</span>
+      <h3>Python Data Analysis</h3>
+      <p>Analyze employee data using Pandas — statistics, filtering, grouping and insights</p>
+      <a href="etl.html">View Project</a>
+    </div>
+
+    <div class="skill-card">
+  <span class="skill-icon">🐘</span>
+  <h3>PostgreSQL</h3>
+  <p>Production database — tables, queries, real data</p>
+</div>
+
+<div class="skill-card">
+  <span class="skill-icon">🔄</span>
+  <h3>ETL Pipelines</h3>
+  <p>Extract, Transform, Load data using Python and Pandas</p>
+</div>
+
+  </div>
+</section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>📧 nalaboluprasannakumar20@gmail.com</p>
+
+    <div class="contact-form">
+      <input type="text" id="name" placeholder="Your Name" />
+      <input type="email" id="email" placeholder="Your Email" />
+      <textarea id="message" placeholder="Your Message"></textarea>
+      <button onclick="sendMessage()">Send Message 🚀</button>
+      <p id="response"></p>
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

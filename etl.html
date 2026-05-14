@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ETL Pipeline Project</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background: #1a1a2e;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    header h1 { font-size: 2rem; }
+    header p  { color: #aaa; margin-top: 8px; }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .pipeline {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .step {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      width: 200px;
+    }
+
+    .step .icon { font-size: 2.5rem; }
+
+    .step h3 {
+      color: #1a1a2e;
+      margin: 10px 0 5px;
+    }
+
+    .step p {
+      color: #888;
+      font-size: 0.85rem;
+    }
+
+    .arrow {
+      font-size: 2rem;
+      color: #e94560;
+    }
+
+    .code-box {
+      background: #1a1a2e;
+      color: #aaa;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 20px 0;
+      font-family: monospace;
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .code-box .green  { color: #4ec9b0; }
+    .code-box .yellow { color: #dcdcaa; }
+    .code-box .pink   { color: #e94560; }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #1a1a2e;
+      margin: 30px 0 15px;
+      border-bottom: 3px solid #e94560;
+      padding-bottom: 8px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 20px 0;
+      padding: 12px 25px;
+      background: #e94560;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .back-btn:hover { background: #1a1a2e; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .stat {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .stat h3 {
+      font-size: 2rem;
+      color: #e94560;
+    }
+
+    .stat p {
+      color: #888;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🔄 ETL Pipeline Project</h1>
+    <p>Extract → Transform → Load | Built with Python & Pandas</p>
+  </header>
+
+  <div class="container">
+
+    <a href="index.html" class="back-btn">← Back to Portfolio</a>
+
+    <!-- Pipeline Flow -->
+    <h2>Pipeline Flow</h2>
+    <div class="pipeline">
+      <div class="step">
+        <div class="icon">📥</div>
+        <h3>Extract</h3>
+        <p>Read raw messy CSV data using Pandas</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="icon">🔄</div>
+        <h3>Transform</h3>
+        <p>Clean missing values, fix wrong data</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="icon">📤</div>
+        <h3>Load</h3>
+        <p>Save clean data to new CSV file</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <h2>Pipeline Results</h2>
+    <div class="stats">
+      <div class="stat">
+        <h3>8</h3>
+        <p>Raw Rows Extracted</p>
+      </div>
+      <div class="stat">
+        <h3>7</h3>
+        <p>Clean Rows Loaded</p>
+      </div>
+      <div class="stat">
+        <h3>0</h3>
+        <p>Missing Values Left</p>
+      </div>
+    </div>
+
+    <!-- Code -->
+    <h2>Python Code</h2>
+    <div class="code-box">
+      <span class="green">import</span> pandas <span class="green">as</span> pd<br><br>
+      <span class="pink"># Extract</span><br>
+      df = pd.<span class="yellow">read_csv</span>("messy-data.csv")<br><br>
+      <span class="pink"># Transform</span><br>
+      df = df.<span class="yellow">dropna</span>(how="all")<br>
+      df["salary"] = df["salary"].<span class="yellow">fillna</span>(df["salary"].<span class="yellow">mean</span>())<br>
+      df["name"] = df["name"].<span class="yellow">fillna</span>("Unknown")<br><br>
+      <span class="pink"># Load</span><br>
+      df.<span class="yellow">to_csv</span>("cleaned-data.csv", index=False)<br>
+    </div>
+
+    <!-- What I learned -->
+    <h2>What I Learned</h2>
+    <div class="code-box">
+      ✅ Reading CSV files with Pandas<br>
+      ✅ Identifying missing values<br>
+      ✅ Cleaning and transforming data<br>
+      ✅ Saving processed data<br>
+      ✅ Building reusable ETL functions<br>
+      ✅ Real world Data Engineering workflow<br>
+    </div>
+
+    <a href="index.html" class="back-btn">← Back to Portfolio</a>
+
+  </div>
+
+</body>
+</html>
